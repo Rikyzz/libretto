@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libretto Universitario - UNIMC</title>
+    <style>
+        :root {
+            --unimc-bordeaux: #921a24;
+            --text-dark: #333;
+            --border-gray: #ddd;
+            --bg-gray: #f9f9f9;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.4;
+            margin: 20px;
+            background-color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        h1 {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            border-bottom: 1px solid var(--border-gray);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .info-text {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* Statistiche Medie */
+        .stats-box {
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+        }
+
+        .stats-box div {
+            margin-bottom: 5px;
+        }
+
+        .stats-box span {
+            font-weight: bold;
+        }
+
+        /* Tabella */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            margin-bottom: 30px;
+        }
+
+        th {
+            background-color: var(--bg-gray);
+            border: 1px solid var(--border-gray);
+            padding: 10px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        td {
+            border: 1px solid var(--border-gray);
+            padding: 8px 10px;
+            vertical-align: middle;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fcfcfc;
+        }
+
+        .exam-name {
+            color: var(--unimc-bordeaux);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .exam-name:hover {
+            text-decoration: underline;
+        }
+
+        /* Icone Stato */
+        .status-dot {
+            height: 12px;
+            width: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .status-green { background-color: #4CAF50; }
+        .status-yellow { background-color: #FFC107; }
+
+        /* Legenda */
+        .legend {
+            border-top: 2px solid var(--unimc-bordeaux);
+            margin-top: 40px;
+            padding-top: 10px;
+            font-size: 0.8rem;
+        }
+
+        .legend h3 {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .legend-item {
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+        }
+
+        .legend-item img, .legend-item span.icon {
+            margin-right: 8px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            body { margin: 10px; }
+            table { font-size: 0.75rem; }
+            td, th { padding: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Libretto di: RICCARDO RUFFINI - [MAT. 109702]</h1>
+    
+    <p class="info-text">
+        Questa pagina visualizza le informazioni relative alle attività didattiche del libretto dello studente.
+    </p>
+
+    <div class="stats-box">
+        <div>Media Aritmetica degli esami: <span id="media-aritmetica">--</span></div>
+        <div>Media Ponderata degli esami: <span id="media-ponderata">--</span></div>
+    </div>
+
+    <div class="table-responsive">
+        <table id="libretto-table">
+            <thead>
+                <tr>
+                    <th>Attività Didattica</th>
+                    <th>Peso in crediti</th>
+                    <th>Stato</th>
+                    <th>Voto - Data Esame</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-voto="28" data-cfu="6">
+                    <td><a href="#" class="exam-name">ABILITÀ INFORMATICHE E TELEMATICHE</a></td>
+                    <td>6</td>
+                    <td><span class="status-dot status-green"></span></td>
+                    <td>28 - 27/01/2026</td>
+                </tr>
+                <tr data-voto="26" data-cfu="9">
+                    <td><a href="#" class="exam-name">ISTITUZIONI DI LETTERATURA ITALIANA</a></td>
+                    <td>9</td>
+                    <td><span class="status-dot status-green"></span></td>
+                    <td>26 - 15/02/2023</td>
+                </tr>
+                <tr data-voto="IDONEO" data-cfu="3">
+                    <td><a href="#" class="exam-name">ISTITUZIONI DI LETTERATURA ITALIANA - PROVA SCRITTA</a></td>
+                    <td>3</td>
+                    <td><span class="status-dot status-green"></span></td>
+                    <td>Idoneo - 10/01/2023</td>
+                </tr>
+                <tr data-voto="IDONEO" data-cfu="3">
+                    <td><a href="#" class="exam-name">LABORATORIO DI RISORSE TELEMATICHE PER LO STUDIO E LA RICERCA</a></td>
+                    <td>3</td>
+                    <td><span class="status-dot status-green"></span></td>
+                    <td>Idoneo - 03/02/2023</td>
+                </tr>
+                <tr data-voto="30" data-cfu="12">
+                    <td><a href="#" class="exam-name">STORIA CONTEMPORANEA</a></td>
+                    <td>12</td>
+                    <td><span class="status-dot status-green"></span></td>
+                    <td>30L - 10/07/2024</td>
+                </tr>
+                <tr data-voto="27" data-cfu="9">
+                    <td><a href="#" class="exam-name">STORIA DELL'ARTE CONTEMPORANEA</a></td>
+                    <td>9</td>
+                    <td><span class="status-dot status-green"></span></td>
+                    <td>27 - 18/06/2023</td>
+                </tr>
+                <tr data-voto="29" data-cfu="9">
+                    <td><a href="#" class="exam-name">CULTURE LETTERARIE DELL'EUROPA CONTEMPORANEA</a></td>
+                    <td>9</td>
+                    <td><span class="status-dot status-green"></span></td>
+                    <td>29 - 30/01/2024</td>
+                </tr>
+                <tr data-voto="28" data-cfu="12">
+                    <td><a href="#" class="exam-name">GEOGRAFIA</a></td>
+                    <td>12</td>
+                    <td><span class="status-dot status-green"></span></td>
+                    <td>28 - 15/02/2024</td>
+                </tr>
+                <tr data-voto="27" data-cfu="9">
+                    <td><a href="#" class="exam-name">LINGUA E TRADUZIONE INGLESE</a></td>
+                    <td>9</td>
+                    <td><span class="status-dot status-green"></span></td>
+                    <td>27 - 07/02/2024</td>
+                </tr>
+                <tr data-voto="29" data-cfu="12">
+                    <td><a href="#" class="exam-name">LINGUISTICA GENERALE</a></td>
+                    <td>12</td>
+                    <td><span class="status-dot status-green"></span></td>
+                    <td>29 - 05/06/2024</td>
+                </tr>
+                <tr data-voto="30" data-cfu="9">
+                    <td><a href="#" class="exam-name">STORIA DEL RISORGIMENTO E DELLE RIVOLUZIONI NAZIONALI</a></td>
+                    <td>9</td>
+                    <td><span class="status-dot status-green"></span></td>
+                    <td>30L - 22/05/2024</td>
+                </tr>
+                <tr data-voto="30" data-cfu="9">
+                    <td><a href="#" class="exam-name">ARCHIVISTICA</a></td>
+                    <td>9</td>
+                    <td><span class="status-dot status-green"></span></td>
+                    <td>30L - 12/06/2025</td>
+                </tr>
+                <tr data-voto="IDONEO" data-cfu="3">
+                    <td><a href="#" class="exam-name">LABORATORIO DI THEORY AND METHODS OF COMPARATIVE LITERATURE</a></td>
+                    <td>3</td>
+                    <td><span class="status-dot status-green"></span></td>
+                    <td>Idoneo - 20/05/2025</td>
+                </tr>
+                <tr data-voto="30" data-cfu="9">
+                    <td><a href="#" class="exam-name">SEMIOTICA E FILOSOFIA DEL LINGUAGGIO</a></td>
+                    <td>9</td>
+                    <td><span class="status-dot status-green"></span></td>
+                    <td>30L - 03/07/2025</td>
+                </tr>
+                <tr data-voto="29" data-cfu="9">
+                    <td><a href="#" class="exam-name">STORIA DELLA FILOSOFIA</a></td>
+                    <td>9</td>
+                    <td><span class="status-dot status-green"></span></td>
+                    <td>29 - 14/06/2025</td>
+                </tr>
+                <tr data-voto="26" data-cfu="9">
+                    <td><a href="#" class="exam-name">STORIA DELLA LINGUA ITALIANA</a></td>
+                    <td>9</td>
+                    <td><span class="status-dot status-green"></span></td>
+                    <td>26 - 10/09/2025</td>
+                </tr>
+                <tr data-voto="30" data-cfu="12">
+                    <td><a href="#" class="exam-name">STORIA MODERNA</a></td>
+                    <td>12</td>
+                    <td><span class="status-dot status-green"></span></td>
+                    <td>30L - 24/06/2025</td>
+                </tr>
+
+                <tr data-voto="" data-cfu="9">
+                    <td><a href="#" class="exam-name">LETTERATURA ITALIANA MODERNA E CONTEMPORANEA</a></td>
+                    <td>9</td>
+                    <td><span class="status-dot status-yellow"></span></td>
+                    <td>-</td>
+                </tr>
+                <tr data-voto="" data-cfu="9">
+                    <td><a href="#" class="exam-name">STORIA DELLA LETTERATURA LATINA</a></td>
+                    <td>9</td>
+                    <td><span class="status-dot status-yellow"></span></td>
+                    <td>-</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="legend">
+        <h3>Legenda</h3>
+        <div class="legend-item">
+            <span class="status-dot status-green" style="margin-right: 10px;"></span> 
+            Attività Didattica superata o frequentata
+        </div>
+        <div class="legend-item">
+            <span class="status-dot status-yellow" style="margin-right: 10px;"></span> 
+            Attività Didattica in corso di frequenza o non ancora superata
+        </div>
+        <div class="legend-item" style="margin-top:10px; color:#666;">
+            R/F: Riconosciuta frequenza | C/F: Convalidata frequenza | C/A: Convalidata intera attività
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const rows = document.querySelectorAll('#libretto-table tbody tr');
+        let sommaVoti = 0;
+        let sommaProdottiVotoCfu = 0;
+        let totaleCfuConVoto = 0;
+        let numeroEsamiConVoto = 0;
+
+        rows.forEach(row => {
+            const votoRaw = row.getAttribute('data-voto');
+            const cfu = parseInt(row.getAttribute('data-cfu'));
+
+            // Consideriamo solo gli esami che hanno un voto numerico (escludiamo idoneità e vuoti)
+            if (votoRaw && votoRaw !== "IDONEO" && votoRaw !== "") {
+                let voto = parseInt(votoRaw);
+                
+                // Ai fini del calcolo, 30L è già passato come 30
+                sommaVoti += voto;
+                sommaProdottiVotoCfu += (voto * cfu);
+                totaleCfuConVoto += cfu;
+                numeroEsamiConVoto++;
+            }
+        });
+
+        if (numeroEsamiConVoto > 0) {
+            const mediaAritmetica =
